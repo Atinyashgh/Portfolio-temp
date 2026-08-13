@@ -4,9 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "build": "python build.py",
-    "dev": "python build.py && python -m http.server 5173",
-    "start": "python build.py && python -m http.server 5173"
+    "build": "node build.js",
+    "dev": "node build.js && python -m http.server 5173",
+    "start": "node build.js && python -m http.server 5173"
   },
   "dependencies": {
     "react": "^18.2.0",
