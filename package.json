@@ -1,0 +1,15 @@
+{
+  "name": "atin-yash-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "python build.py",
+    "dev": "python build.py && python -m http.server 5173",
+    "start": "python build.py && python -m http.server 5173"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  }
+}
