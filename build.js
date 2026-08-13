@@ -45,7 +45,22 @@ if (!fs.existsSync('dist')) {
   fs.mkdirSync('dist', { recursive: true });
 }
 
+// 1. Write app.jsx
 const bundlePath = path.join('dist', 'app.jsx');
 const result = combinedCode.join('\n');
 fs.writeFileSync(bundlePath, result, 'utf-8');
-console.log(`Successfully generated bundle at ${bundlePath} (${Buffer.byteLength(result, 'utf-8')} bytes)`);
+
+// 2. Copy src/index.css to dist/index.css
+if (fs.existsSync('src/index.css')) {
+  fs.copyFileSync('src/index.css', path.join('dist', 'index.css'));
+}
+
+// 3. Copy & adjust index.html for dist/
+if (fs.existsSync('index.html')) {
+  let html = fs.readFileSync('index.html', 'utf-8');
+  html = html.replace('./src/index.css', './index.css');
+  html = html.replace('./dist/app.jsx', './app.jsx');
+  fs.writeFileSync(path.join('dist', 'index.html'), html, 'utf-8');
+}
+
+console.log(`Successfully generated production bundle in dist/ directory.`);
